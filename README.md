@@ -82,6 +82,10 @@ URL=http://localhost:3000 node tools/attack.mjs   # regressão de pacotes malfor
 URL=http://localhost:3000 node tools/smoke.mjs     # teste no Chrome headless (requer /usr/bin/google-chrome)
 ```
 
+## Desenvolvimento contínuo
+
+O Fish Fish está em desenvolvimento contínuo: novas funcionalidades, melhorias de jogabilidade, gráficos e balanceamento, além de correções, chegam aos poucos. Sugestões e relatos de problemas são bem-vindos nas *issues* do repositório.
+
 ## Limitações conhecidas
 
 - A briga é simulada no cliente; o servidor só valida tempo mínimo e força do conjunto, então um cliente modificado ainda consegue automatizar a pesca.
