@@ -1,4 +1,4 @@
-// Maré Alta — cliente: laço principal, controles, pesca, barcos e rede.
+// Fish Fish — cliente: laço principal, controles, pesca, barcos e rede.
 import * as THREE from 'three';
 import { createWorld, waveY, buildMapCanvas } from './scene.js';
 import { buildAvatar, buildBoat, buildBobber, buildFish, makeLine } from './models.js';

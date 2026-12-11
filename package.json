@@ -1,7 +1,7 @@
 {
   "name": "fishfish",
   "version": "1.0.0",
-  "description": "Maré Alta — jogo de pesca multiplayer 3D (three.js + socket.io)",
+  "description": "Fish Fish — jogo de pesca multiplayer 3D (three.js + socket.io)",
   "type": "module",
   "main": "server/index.js",
   "scripts": {

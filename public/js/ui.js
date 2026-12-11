@@ -64,7 +64,7 @@ export function createUI({ socket, mapCanvas, hooks }) {
       goBtn.disabled = true;
       socket.emit(mode, { name: fName.value.trim(), pass: fPass.value, look }, (r) => { goBtn.disabled = false; if (r?.err) errEl.textContent = r.err; else localStorage.setItem('mare.name', fName.value.trim()); });
     },
-  }, h('span', { class: 'logo' }, 'Maré Alta'), h('div', { class: 'tag' }, '80 espécies · 8 regiões · pesca multiplayer em mundo aberto'),
+  }, h('span', { class: 'logo' }, 'Fish Fish'), h('div', { class: 'tag' }, '80 espécies · 8 regiões · pesca multiplayer em mundo aberto'),
   h('div', { class: 'tabs' }, tabL, tabR),
   h('label', { class: 'field' }, h('span', {}, 'Nome'), fName), h('label', { class: 'field' }, h('span', {}, 'Senha'), fPass), lookBox, goBtn, errEl));
   ui.showAuth = (on) => { auth.classList.toggle('hidden', !on); if (on) { fName.value = localStorage.getItem('mare.name') || ''; setTimeout(() => (fName.value ? fPass : fName).focus(), 50); } };

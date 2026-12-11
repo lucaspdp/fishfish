@@ -1,4 +1,4 @@
-// Maré Alta — servidor (express + socket.io). Autoridade sobre contas, sorteio de peixes, economia e progresso.
+// Fish Fish — servidor (express + socket.io). Autoridade sobre contas, sorteio de peixes, economia e progresso.
 import express from 'express';
 import http from 'node:http';
 import path from 'node:path';
@@ -596,6 +596,6 @@ setInterval(() => {
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { db.flush(); process.exit(0); });
 
 server.listen(PORT, () => {
-  console.log(`\n  🎣 Maré Alta rodando em http://localhost:${PORT}`);
+  console.log(`\n  🎣 Fish Fish rodando em http://localhost:${PORT}`);
   console.log(`     ${FISH.length} espécies · ${Object.keys(db.users).length} conta(s) · dia de ${DAY_LEN / 60} min\n`);
 });
