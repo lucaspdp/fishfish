@@ -1,0 +1,23 @@
+// Regressão dos crashes/trapaças encontrados na revisão. Uso: URL=http://localhost:3100 node tools/attack.mjs
+import { io } from 'socket.io-client';
+const URL = process.env.URL || 'http://localhost:3100';
+const s = io(URL, { transports: ['websocket'] });
+const ack = (ev, d) => new Promise((r) => { const t = setTimeout(() => r('SEM RESPOSTA'), 1500); s.emit(ev, d, (x) => { clearTimeout(t); r(x); }); });
+const out = [];
+await new Promise((r) => s.on('connect', r));
+for (const name of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) out.push([`login ${name}`, await ack('login', { name, pass: 'xxxx' })]);
+out.push(['resume proto', await ack('resume', { name: '__proto__', token: 'x' })]);
+const name = 'Atk' + Math.floor(Math.random() * 1e6);
+out.push(['register', await ack('register', { name, pass: 'senha1', look: { shirt: 'x', hat: -5, skin: 1e9 } })]);
+await new Promise((r) => setTimeout(r, 200));
+for (const kind of ['constructor', 'toString', '__proto__']) s.emit('equip', { kind, id: 'x' });
+s.emit('equip', null); s.emit('equip', { kind: 'bait', id: 'constructor' }); s.emit('m', 'lixo'); s.emit('m', [NaN, {}, [], 1e99]); s.emit('chat', { a: 1 }); s.emit('questClaim', 'x'); s.emit('decide'); s.emit('look', 5); s.emit('sell'); s.emit('hook'); s.emit('cast');
+out.push(['buy __proto__', await ack('buy', { kind: '__proto__', id: 'toString' })]);
+out.push(['buy constructor', await ack('buy', { kind: 'constructor', id: 'name' })]);
+out.push(['buy rod/constructor', await ack('buy', { kind: 'rod', id: 'constructor' })]);
+out.push(['buy longe da loja', await ack('buy', { kind: 'rod', id: 'telescopica' })]);
+out.push(['cast no recife sem barco', await ack('cast', { x: 0, z: 240 })]);
+out.push(['fightEnd sem briga', await ack('fightEnd', { win: true })]);
+out.push(['servidor vivo (leaderboard)', typeof (await ack('leaderboard')) === 'object' ? 'ok' : 'FALHOU']);
+for (const [k, v] of out) console.log(k.padEnd(30), JSON.stringify(v));
+s.close();
